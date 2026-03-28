@@ -6,6 +6,8 @@ import org.apache.camel.impl.DefaultCamelContext;
 import org.apache.commons.io.IOUtils;
 
 import javax.sql.DataSource;
+
+import org.apache.ibatis.session.SqlSessionFactory;
 import org.h2.jdbcx.JdbcDataSource;
 import org.postgresql.ds.PGSimpleDataSource;
 import java.io.InputStream;
@@ -50,6 +52,7 @@ public class EsbDemoMain {
                 // If parsing fails, fallback to using URL via system property (DriverManager will handle if used differently). For demo, we'll still try pg.setUrl via reflection not available; so log and fallback to H2.
                 System.err.println("Failed to parse DB_URL, falling back to H2. DB_URL=" + dbUrl);
                 dbUrl = null;
+
             }
             if (dbUrl != null) {
                 pg.setUser(dbUser);
